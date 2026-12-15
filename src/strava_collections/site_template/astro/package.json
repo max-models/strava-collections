@@ -12,7 +12,8 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^6.4.2",
+    "@max-models/maxpages": "github:max-models/maxpages#da5eda3",
+    "astro": "^7.3.8",
     "autoprefixer": "^10.4.20",
     "glightbox": "^3.3.1",
     "js-yaml": "^4.2.0",
