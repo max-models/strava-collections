@@ -116,7 +116,7 @@ def resolve_output_directory(
             return output_dir, site_root
         return output_dir, None
 
-    site_root = Path("docs").resolve()
+    site_root = Path("site").resolve()
     ensure_site_template(site_root)
     return site_root / "source", site_root
 
@@ -512,7 +512,7 @@ def main():
                 act = StravaActivity(int(aid))
                 stream = act._activity_stream
                 data = {k: v.data for k, v in stream.items()}
-                out_path = Path("docs/source") / f"strava_{aid}.json"
+                out_path = Path("site/source") / f"strava_{aid}.json"
                 out_path.parent.mkdir(parents=True, exist_ok=True)
                 with open(out_path, "w") as f:
                     json.dump(data, f)
@@ -539,7 +539,7 @@ def main():
 
     if getattr(args, "command", None) == "site":
         site_root = (
-            Path(args.output).resolve() if args.output else Path("docs").resolve()
+            Path(args.output).resolve() if args.output else Path("site").resolve()
         )
         if args.site_command == "init":
             print(f"Initializing/Updating site at: {site_root}")
@@ -599,7 +599,7 @@ def main():
 
     if getattr(args, "command", None) == "serve":
         site_root = (
-            Path(args.output).resolve() if args.output else Path("docs").resolve()
+            Path(args.output).resolve() if args.output else Path("site").resolve()
         )
         astro_dir = site_root / "astro"
         print(f"\n🚀 Starting development server in {astro_dir}...")

@@ -1,5 +1,5 @@
 collection_name: "Scandinavian traverse"
-output_dir: "docs/source/"
+output_dir: "site/source/"
 # planned_routes:
 #   - "temporary-strava-activities/routes/NC26_CPH-OSL_Road.gpx"
 #   - "temporary-strava-activities/routes/bergen_to_bodo.gpx"

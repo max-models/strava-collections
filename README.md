@@ -48,7 +48,7 @@ The YAML files can include optional `places:` to mark specific locations on the 
 
 ```yaml
 collection_name: "Taiwan"
-output_dir: "docs/source/"
+output_dir: "site/source/"
 places:
   - name: "Taipei"
     lat: 25.0330
@@ -68,11 +68,11 @@ Places are rendered as red markers on the collection map with hover tooltips sho
 # Build docs
 
 By default, `strava-collections` now generates a complete Astro site under
-`docs/`:
+`site/`:
 
 ```
 strava-collections -i examples/taiwan.yml
-cd docs/astro
+cd site/astro
 npm ci
 npm run dev
 ```
@@ -80,7 +80,7 @@ npm run dev
 The generated site layout is:
 
 ```
-docs/
+site/
   astro/
   source/
 ```
@@ -104,7 +104,7 @@ npm ci
 npm run dev
 ```
 
-The dev server automatically re-syncs `docs/source/` into the Astro app when
+The dev server automatically re-syncs `site/source/` into the Astro app when
 the generated collection files or figures change, so you can rerun
 `strava-collections -i examples/taiwan.yml` in another terminal and refresh the
 page without manually re-syncing.
@@ -117,7 +117,7 @@ npm run build:from-generated
 npm run preview
 ```
 
-The built site is written to `docs/astro/dist/`.
+The built site is written to `site/astro/dist/`.
 The default Astro base path is `/strava-collections/` for GitHub Pages. To test
 generated content at the local server root instead, run the sync step with:
 

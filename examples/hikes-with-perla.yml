@@ -1,5 +1,5 @@
 collection_name: "Hikes with Perla"
-output_dir: "docs/source/"
+output_dir: "site/source/"
 activity_ids:
   - "8007161343" # Tegernsee to Schliersee ⛰️
   - "8043989941" # Wendelstein ⛰️

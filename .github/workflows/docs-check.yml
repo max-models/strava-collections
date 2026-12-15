@@ -1,0 +1,24 @@
+name: Docs check
+
+# Builds the Starlight docs in docs/ on every pull request. Not deployed yet: GitHub Pages
+# serves the collections site (docs.yml); where the docs go next to it is still to decide.
+
+on:
+  pull_request:
+    branches: ["main", "devel"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.12.0"
+          cache: "npm"
+          cache-dependency-path: docs/package-lock.json
+      - run: cd docs && npm ci && npm run build

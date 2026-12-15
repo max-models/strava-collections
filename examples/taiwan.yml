@@ -1,5 +1,5 @@
 collection_name: "Taiwan"
-output_dir: "docs/source/"
+output_dir: "site/source/"
 activity_ids:
   - "1324271479" # Day 1: Taipei - Yilan 🚴🏯🇹🇼
   - "1325123423" # Day 2: Yilan - Nanshan 🚴🏯🇹🇼

@@ -1,0 +1,21 @@
+{
+  "name": "strava-collections-docs",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "DOCS_VALIDATE_LINKS=false astro dev",
+    "build": "starlight-check-mdx && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.42.6",
+    "@max-models/maxpages": "github:max-models/maxpages#v0",
+    "astro": "^7.3.8",
+    "sharp": "^0.35.3"
+  }
+}

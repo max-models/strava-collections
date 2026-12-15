@@ -1,5 +1,5 @@
 collection_name: "Bavarian alps traverse"
-output_dir: "docs/source/"
+output_dir: "site/source/"
 activity_ids:
   - "12284003055F" # Bad Reichenhall to Salzburg 🏃⛰️
   - "12231765525" # Bad Reichenhall to Ruhpolding 🏃⛰️

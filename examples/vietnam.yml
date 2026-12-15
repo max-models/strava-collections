@@ -1,5 +1,5 @@
 collection_name: "Vietnam"
-output_dir: "docs/source/"
+output_dir: "site/source/"
 activity_ids:
   - "813611974" # Hue - Da Nang 🚴🏯🇻🇳
   - "814667984" # Da nang - Quang ngai 🚴🏯🇻🇳

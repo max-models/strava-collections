@@ -1,5 +1,5 @@
 collection_name: "Misc activities"
-output_dir: "docs/source/"
+output_dir: "site/source/"
 activity_ids:
   - "19461340882" # mittenwalde via ferrata
   - "19866682456" # zugspitze

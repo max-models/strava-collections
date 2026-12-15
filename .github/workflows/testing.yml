@@ -41,13 +41,13 @@ jobs:
         with:
           node-version: "22.12.0"
           cache: "npm"
-          cache-dependency-path: docs/astro/package-lock.json
+          cache-dependency-path: site/astro/package-lock.json
 
       - name: Install Astro dependencies
-        run: cd docs/astro && npm ci
+        run: cd site/astro && npm ci
 
       - name: Build Astro site
         run: |
-          cd docs/astro
+          cd site/astro
           npm run build:from-generated
           test -f dist/index.html

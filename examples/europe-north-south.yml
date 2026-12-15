@@ -1,5 +1,5 @@
 collection_name: "Europe - north to south"
-output_dir: "docs/source/"
+output_dir: "site/source/"
 activity_ids:
   - "19114492934F"
   - "19102554420F"

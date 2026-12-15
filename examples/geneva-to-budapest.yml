@@ -1,5 +1,5 @@
 collection_name: "Geneva to Budapest"
-output_dir: "docs/source/"
+output_dir: "site/source/"
 activity_ids:
   - "1133646946F" # Col de Sanetsch to CERN 🚴🇪🇺🇨🇭
   - "1131819135F" # Sion to Col de Sanetsch (2133m elevation gain) 🚴🇪🇺🇨🇭
