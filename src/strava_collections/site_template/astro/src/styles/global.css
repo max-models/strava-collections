@@ -2,38 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Theme tokens ─────────────────────────────────────────────────── */
+/* ── Local names for the maxpages tokens ──────────────────────────── */
 /* Consumed by both this file and the scoped <style> blocks in other
    components — CSS custom properties inherit through the DOM regardless
    of Astro's style scoping, so components just use var(--color-*) and
    automatically follow whichever theme is active on <html>. */
 
-:root {
-  --color-bg: #f8fafc;
-  --color-card-bg: #ffffff;
-  --color-card-bg-translucent: rgba(255, 255, 255, 0.9);
-  --color-muted-bg: #f1f5f9;
-  --color-hover-bg: #f8fafc;
-  --color-text: #0f172a;
-  --color-text-secondary: #475569;
-  --color-text-muted: #64748b;
-  --color-border: #e2e8f0;
-  --color-border-strong: #cbd5e1;
-  --color-shadow: rgba(15, 23, 42, 0.08);
-}
-
-[data-theme="dark"] {
-  --color-bg: #0b1120;
-  --color-card-bg: #1e293b;
-  --color-card-bg-translucent: rgba(30, 41, 59, 0.85);
-  --color-muted-bg: #172033;
-  --color-hover-bg: #1e293b;
-  --color-text: #e2e8f0;
-  --color-text-secondary: #cbd5e1;
-  --color-text-muted: #94a3b8;
-  --color-border: #334155;
-  --color-border-strong: #475569;
-  --color-shadow: rgba(0, 0, 0, 0.35);
+:root,
+[data-theme="dark"],
+[data-theme="light"] {
+  --color-bg: var(--mm-bg);
+  --color-card-bg: var(--mm-bg-raised);
+  --color-card-bg-translucent: color-mix(in srgb, var(--mm-bg-raised) 90%, transparent);
+  --color-muted-bg: var(--mm-bg-inset);
+  --color-hover-bg: var(--mm-bg-raised);
+  --color-text: var(--mm-text);
+  --color-text-secondary: var(--mm-text-muted);
+  --color-text-muted: var(--mm-text-muted);
+  --color-border: var(--mm-hairline-strong);
+  --color-border-strong: var(--mm-hairline-strong);
+  --color-shadow: rgba(0, 0, 0, 0.25);
 }
 
 /* ── Generated-content styles ──────────────────────────────────────── */

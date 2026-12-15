@@ -33,6 +33,41 @@ const base = import.meta.env.BASE_URL.endsWith('/')
   {includePlotly && (
     <>
       <script is:inline>
+        // Plotly figures follow the maxpages tokens (the same colours as lib/plotly-app-theme):
+        // the template is read from the CSS variables, explicit light-theme greys are dropped.
+        (function () {
+          var css = function (n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); };
+          var stale = { '#f1f5f9': 1, '#64748b': 1, '#94a3b8': 1 };
+          function clean(o) {
+            if (!o || typeof o !== 'object') return;
+            Object.keys(o).forEach(function (k) {
+              if ((k === 'gridcolor' || k === 'color') && stale[o[k]]) delete o[k];
+              else clean(o[k]);
+            });
+          }
+          function template() {
+            var axis = { gridcolor: css('--mm-hairline'), zerolinecolor: css('--mm-hairline-strong'), linecolor: css('--mm-hairline-strong') };
+            var way = []; for (var k = 1; k <= 8; k++) way.push(css('--mm-data-' + k));
+            return { layout: { colorway: way, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+              font: { family: css('--mm-font'), color: css('--mm-text') }, xaxis: axis, yaxis: axis } };
+          }
+          function wrap(P) {
+            ['newPlot', 'react'].forEach(function (f) {
+              var orig = P[f];
+              P[f] = function (el, data, layout, config) {
+                layout = layout || {}; clean(layout); layout.template = template();
+                return orig.call(P, el, data, layout, config);
+              };
+            });
+          }
+          var P; Object.defineProperty(window, 'Plotly', { configurable: true, get: function () { return P; },
+            set: function (v) { P = v; wrap(v); } });
+          document.addEventListener('mm-theme', function () {
+            document.querySelectorAll('.js-plotly-plot').forEach(function (el) { P.relayout(el, { template: template() }); });
+          });
+        })();
+      </script>
+      <script is:inline>
         window.PlotlyConfig = { MathJaxConfig: 'local' };
       </script>
       <script

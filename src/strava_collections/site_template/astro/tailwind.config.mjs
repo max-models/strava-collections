@@ -6,6 +6,10 @@ export default {
     extend: {
       colors: {
         strava: "#FC4C02",
+        "mm-text": "var(--mm-text)",
+        "mm-muted": "var(--mm-text-muted)",
+        "mm-card": "var(--mm-bg-raised)",
+        "mm-line": "var(--mm-hairline-strong)",
       },
       fontFamily: {
         sans: [

@@ -14,73 +14,73 @@ const serializeDataForScript = (value: unknown): string => {
 ---
 
 <div class="comparison-workspace">
-  <section class="comparison-picker rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 shadow-sm">
+  <section class="comparison-picker rounded-2xl border border-mm-line bg-mm-card p-4 shadow-sm">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h2 class="text-lg font-bold text-slate-900 dark:text-slate-100">Choose two activities</h2>
-        <p id="comparison-selection-status" class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        <h2 class="text-lg font-bold text-mm-text">Choose two activities</h2>
+        <p id="comparison-selection-status" class="mt-1 text-sm text-mm-muted">
           Select 2 activities to compare.
         </p>
         <div id="comparison-selected" class="mt-3 flex flex-wrap gap-2"></div>
         <div class="mt-3 flex flex-wrap gap-2">
-          <button id="comparison-swap" type="button" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:border-orange-400 hover:text-orange-600 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-600 dark:text-slate-300" disabled>Swap</button>
-          <button id="comparison-clear" type="button" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:border-orange-400 hover:text-orange-600 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-600 dark:text-slate-300" disabled>Clear</button>
+          <button id="comparison-swap" type="button" class="rounded-lg border border-mm-line px-2.5 py-1.5 text-xs font-medium text-mm-muted hover:border-orange-400 hover:text-orange-600 disabled:cursor-not-allowed disabled:opacity-40" disabled>Swap</button>
+          <button id="comparison-clear" type="button" class="rounded-lg border border-mm-line px-2.5 py-1.5 text-xs font-medium text-mm-muted hover:border-orange-400 hover:text-orange-600 disabled:cursor-not-allowed disabled:opacity-40" disabled>Clear</button>
         </div>
       </div>
       <div class="flex flex-col gap-2 sm:items-end">
-        <label class="block text-sm text-slate-600 dark:text-slate-300">
+        <label class="block text-sm text-mm-muted">
           <span class="sr-only">Search activities</span>
-          <input id="comparison-search" type="search" placeholder="Search by name, date, or type…" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 sm:w-80" />
+          <input id="comparison-search" type="search" placeholder="Search by name, date, or type…" class="w-full rounded-xl border border-mm-line bg-mm-card px-3 py-2 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200 sm:w-80" />
         </label>
-        <label class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+        <label class="flex items-center gap-2 text-xs text-mm-muted">
           Sort by
-          <select id="comparison-sort" class="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200">
+          <select id="comparison-sort" class="rounded-lg border border-mm-line bg-mm-card px-2 py-1.5 text-sm text-mm-text">
             <option value="date">Newest first</option>
             <option value="title">Name</option>
             <option value="distance">Distance</option>
           </select>
         </label>
-        <label class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+        <label class="flex items-center gap-2 text-xs text-mm-muted">
           Type
-          <select id="comparison-type" class="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200">
+          <select id="comparison-type" class="rounded-lg border border-mm-line bg-mm-card px-2 py-1.5 text-sm text-mm-text">
             <option value="">All types</option>
           </select>
         </label>
-        <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-          <label>From <input id="comparison-date-from" type="date" class="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200" /></label>
-          <label>To <input id="comparison-date-to" type="date" class="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200" /></label>
+        <div class="flex items-center gap-2 text-xs text-mm-muted">
+          <label>From <input id="comparison-date-from" type="date" class="rounded-lg border border-mm-line bg-mm-card px-2 py-1.5 text-sm" /></label>
+          <label>To <input id="comparison-date-to" type="date" class="rounded-lg border border-mm-line bg-mm-card px-2 py-1.5 text-sm" /></label>
         </div>
       </div>
     </div>
 
-    <div class="mt-4 rounded-xl border border-slate-200 dark:border-slate-700">
-      <div id="comparison-activity-rows" class="max-h-80 divide-y divide-slate-100 overflow-y-auto dark:divide-slate-800">
+    <div class="mt-4 rounded-xl border border-mm-line">
+      <div id="comparison-activity-rows" class="max-h-80 divide-y divide-mm-line overflow-y-auto">
           {activities.map(({ slug, metadata }) => (
-            <div data-activity-row data-search={`${metadata.title || ''} ${metadata.date || ''} ${metadata.activityType || ''}`.toLowerCase()} data-type={metadata.activityType || ''} data-date={metadata.date || ''} data-title={metadata.title || ''} data-distance={metadata.distanceKm || 0} class="flex items-center gap-3 px-3 py-3 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/70">
+            <div data-activity-row data-search={`${metadata.title || ''} ${metadata.date || ''} ${metadata.activityType || ''}`.toLowerCase()} data-type={metadata.activityType || ''} data-date={metadata.date || ''} data-title={metadata.title || ''} data-distance={metadata.distanceKm || 0} class="flex items-center gap-3 px-3 py-3 transition-colors hover:bg-mm-card dark:hover:bg-slate-800/70">
               <input type="checkbox" data-activity-checkbox value={metadata.activityId} aria-label={`Select ${metadata.title || 'activity'}`} class="h-4 w-4 shrink-0 accent-orange-600" />
               <div class="min-w-0 flex-1">
-                <div class="truncate font-medium text-slate-900 dark:text-slate-100">{metadata.title || `Activity ${metadata.activityId}`}</div>
-                <div class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{metadata.date || '—'} · {metadata.activityType || 'Activity'} · {metadata.distanceKm != null ? `${metadata.distanceKm} km` : '—'}</div>
+                <div class="truncate font-medium text-mm-text">{metadata.title || `Activity ${metadata.activityId}`}</div>
+                <div class="mt-0.5 text-xs text-mm-muted">{metadata.date || '—'} · {metadata.activityType || 'Activity'} · {metadata.distanceKm != null ? `${metadata.distanceKm} km` : '—'}</div>
               </div>
-              <a href={`${base}activities/${slug}/`} class="shrink-0 rounded-lg px-2 py-1 text-xs text-slate-500 hover:bg-slate-200 hover:text-orange-600 dark:hover:bg-slate-700 dark:hover:text-orange-400">View</a>
+              <a href={`${base}activities/${slug}/`} class="shrink-0 rounded-lg px-2 py-1 text-xs text-mm-muted hover:bg-mm-card hover:text-orange-600 dark:hover:bg-slate-700">View</a>
             </div>
           ))}
       </div>
-      <p id="comparison-no-results" class="hidden px-4 py-6 text-center text-sm text-slate-500">No matching activities.</p>
+      <p id="comparison-no-results" class="hidden px-4 py-6 text-center text-sm text-mm-muted">No matching activities.</p>
     </div>
   </section>
 
   <section id="comparison-results" class="mt-8 hidden">
     <div id="comparison-heading" class="mb-4"></div>
     <div id="comparison-insights" class="mb-5 grid gap-3 sm:grid-cols-3"></div>
-    <div class="mb-5 flex flex-wrap items-center gap-4 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm dark:border-slate-700 dark:bg-slate-900">
-      <label class="flex items-center gap-2 text-slate-600 dark:text-slate-300"><input id="comparison-normalized" type="checkbox" class="h-4 w-4 accent-orange-600" /> Normalize time to 0–100%</label>
-      <label class="flex items-center gap-2 text-slate-600 dark:text-slate-300"><input id="comparison-smooth-elevation" type="checkbox" class="h-4 w-4 accent-orange-600" checked /> Smooth elevation</label>
-      <span class="text-xs text-slate-400">Hovering a chart highlights the same point in the others.</span>
+    <div class="mb-5 flex flex-wrap items-center gap-4 rounded-xl border border-mm-line bg-mm-card px-4 py-3 text-sm">
+      <label class="flex items-center gap-2 text-mm-muted"><input id="comparison-normalized" type="checkbox" class="h-4 w-4 accent-orange-600" /> Normalize time to 0–100%</label>
+      <label class="flex items-center gap-2 text-mm-muted"><input id="comparison-smooth-elevation" type="checkbox" class="h-4 w-4 accent-orange-600" checked /> Smooth elevation</label>
+      <span class="text-xs text-mm-muted">Hovering a chart highlights the same point in the others.</span>
     </div>
-    <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
+    <div class="overflow-x-auto rounded-2xl border border-mm-line bg-mm-card shadow-sm">
       <table class="w-full text-left text-sm">
-        <thead id="comparison-stats-head" class="bg-slate-50 dark:bg-slate-800"></thead>
+        <thead id="comparison-stats-head" class="bg-mm-card"></thead>
         <tbody id="comparison-stats-body"></tbody>
       </table>
     </div>
@@ -182,7 +182,7 @@ const serializeDataForScript = (value: unknown): string => {
         if (!selectedEl) return;
         if (swapButton) swapButton.disabled = entries.length !== 2;
         if (clearButton) clearButton.disabled = entries.length === 0;
-        selectedEl.innerHTML = entries.map((entry, index) => `<span class="inline-flex max-w-full items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium ${index === 0 ? 'border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-900 dark:bg-sky-950 dark:text-sky-300' : 'border-orange-200 bg-orange-50 text-orange-700 dark:border-orange-900 dark:bg-orange-950 dark:text-orange-300'}"><span class="truncate">${escapeHtml(entry.metadata.title)}</span><button type="button" data-remove-id="${entry.metadata.activityId}" aria-label="Remove ${escapeHtml(entry.metadata.title)}" class="ml-1 text-base leading-none opacity-70 hover:opacity-100">×</button></span>`).join('');
+        selectedEl.innerHTML = entries.map((entry, index) => `<span class="inline-flex max-w-full items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium ${index === 0 ? 'border-sky-200 bg-sky-50 text-sky-700' : 'border-orange-200 bg-orange-50 text-orange-700'}"><span class="truncate">${escapeHtml(entry.metadata.title)}</span><button type="button" data-remove-id="${entry.metadata.activityId}" aria-label="Remove ${escapeHtml(entry.metadata.title)}" class="ml-1 text-base leading-none opacity-70 hover:opacity-100">×</button></span>`).join('');
         selectedEl.querySelectorAll('[data-remove-id]').forEach((button) => button.addEventListener('click', () => {
           const checkbox = checkboxes.find((input) => String(input.value) === button.dataset.removeId);
           if (checkbox) checkbox.checked = false;
@@ -200,18 +200,18 @@ const serializeDataForScript = (value: unknown): string => {
 
         function addHeading(text) {
           const heading = document.createElement('h2');
-          heading.className = 'pt-2 text-xl font-bold text-slate-900 dark:text-slate-100';
+          heading.className = 'pt-2 text-xl font-bold text-mm-text';
           heading.textContent = text;
           charts.appendChild(heading);
         }
 
         function addPanel(title, unit, chartId, options) {
           const section = document.createElement('section');
-          section.className = 'rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900';
+          section.className = 'rounded-2xl border border-mm-line bg-mm-card p-4 shadow-sm';
           const controls = options.length > 1
-            ? `<label class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400"><span>Metric</span><select class="comparison-metric-select rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200">${options.map(([key, label]) => `<option value="${key}">${label}</option>`).join('')}</select></label>`
+            ? `<label class="flex items-center gap-2 text-xs text-mm-muted"><span>Metric</span><select class="comparison-metric-select rounded-lg border border-mm-line bg-mm-card px-2 py-1.5 text-sm text-mm-text">${options.map(([key, label]) => `<option value="${key}">${label}</option>`).join('')}</select></label>`
             : '';
-          section.innerHTML = `<div class="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"><h3 class="text-base font-bold text-slate-900 dark:text-slate-100">${title} <span class="font-normal text-slate-500">(${unit})</span></h3>${controls}</div><div id="${chartId}" style="height: 300px; width: 100%;"></div>`;
+          section.innerHTML = `<div class="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"><h3 class="text-base font-bold text-mm-text">${title} <span class="font-normal text-mm-muted">(${unit})</span></h3>${controls}</div><div id="${chartId}" style="height: 300px; width: 100%;"></div>`;
           charts.appendChild(section);
           return { section, chart: document.getElementById(chartId), select: section.querySelector('.comparison-metric-select') };
         }
@@ -341,7 +341,7 @@ const serializeDataForScript = (value: unknown): string => {
           renderBestEffort(bestAvailable[0][0]);
         }
 
-        if (!available.length && !bestAvailable.length && !cumulativeAvailable && !cumulativeElevationAvailable) charts.innerHTML = '<p class="rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500">These activities do not have comparable chart data.</p>';
+        if (!available.length && !bestAvailable.length && !cumulativeAvailable && !cumulativeElevationAvailable) charts.innerHTML = '<p class="rounded-xl border border-dashed border-mm-line p-6 text-center text-sm text-mm-muted">These activities do not have comparable chart data.</p>';
 
         chartNodes.forEach((chart) => {
           chart.on?.('plotly_hover', (event) => {
@@ -366,7 +366,7 @@ const serializeDataForScript = (value: unknown): string => {
           const difference = right - left;
           const winner = difference === 0 ? 'Equal' : difference > 0 ? escapeHtml(b.title) : escapeHtml(a.title);
           const amount = `${difference > 0 ? '+' : ''}${difference.toFixed(1)}${unit}`;
-          return `<div class="rounded-xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-700 dark:bg-slate-900"><div class="text-xs font-semibold uppercase tracking-wide text-slate-400">${label}</div><div class="mt-1 text-sm font-semibold text-slate-800 dark:text-slate-100">${winner}</div><div class="mt-0.5 text-xs text-slate-500">B − A: ${amount}</div></div>`;
+          return `<div class="rounded-xl border border-mm-line bg-mm-card px-4 py-3"><div class="text-xs font-semibold uppercase tracking-wide text-mm-muted">${label}</div><div class="mt-1 text-sm font-semibold text-mm-text">${winner}</div><div class="mt-0.5 text-xs text-mm-muted">B − A: ${amount}</div></div>`;
         }).join('');
       }
 
@@ -387,7 +387,7 @@ const serializeDataForScript = (value: unknown): string => {
         }
         results.classList.remove('hidden');
         renderInsights(entries);
-        heading.innerHTML = `<h2 class="text-xl font-bold text-slate-900 dark:text-slate-100">${escapeHtml(entries[0].metadata.title)} <span class="font-normal text-slate-400">vs.</span> ${escapeHtml(entries[1].metadata.title)}</h2>`;
+        heading.innerHTML = `<h2 class="text-xl font-bold text-mm-text">${escapeHtml(entries[0].metadata.title)} <span class="font-normal text-mm-muted">vs.</span> ${escapeHtml(entries[1].metadata.title)}</h2>`;
         statsHead.innerHTML = `<tr><th class="px-4 py-3">Statistic</th>${entries.map((entry) => `<th class="px-4 py-3">${escapeHtml(entry.metadata.title)}</th>`).join('')}<th class="px-4 py-3">B − A</th></tr>`;
         const stats = [
           ['Date', 'date', '', ''], ['Type', 'activityType', '', ''], ['Distance', 'distanceKm', ' km', ''],
@@ -401,7 +401,7 @@ const serializeDataForScript = (value: unknown): string => {
           const left = entries[0].metadata[key];
           const right = entries[1].metadata[key];
           const difference = typeof left === 'number' && typeof right === 'number' ? `${right - left > 0 ? '+' : ''}${(right - left).toFixed(1)}${suffix || ''}` : '—';
-          return `<tr class="border-t border-slate-100 dark:border-slate-800"><th class="px-4 py-3 font-medium text-slate-600 dark:text-slate-300">${label}</th>${entries.map((entry) => `<td class="px-4 py-3 text-slate-500 dark:text-slate-400">${formatValue(entry.metadata[key], suffix)}</td>`).join('')}<td class="px-4 py-3 font-medium text-slate-600 dark:text-slate-300">${difference}</td></tr>`;
+          return `<tr class="border-t border-mm-line"><th class="px-4 py-3 font-medium text-mm-muted">${label}</th>${entries.map((entry) => `<td class="px-4 py-3 text-mm-muted">${formatValue(entry.metadata[key], suffix)}</td>`).join('')}<td class="px-4 py-3 font-medium text-mm-muted">${difference}</td></tr>`;
         }).join('');
         renderPlots(entries);
       }

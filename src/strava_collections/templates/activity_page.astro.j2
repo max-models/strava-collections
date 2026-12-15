@@ -93,18 +93,18 @@ const splitsData = metadata.splits || {{ splits: [], isPace: false }};
   <nav class="activity-back-link mb-4">
     <a href={{`${{base}}`}}>Back to Collections</a>
   </nav>
-  <h1 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-slate-100 mb-2 break-words">{{title}}</h1>
+  <h1 class="text-3xl md:text-4xl font-bold text-mm-text mb-2 break-words">{{title}}</h1>
   {{metadata.date && (
-    <p class="text-sm text-slate-500 dark:text-slate-400 mb-8">{{metadata.date}}{{metadata.activityType ? ` · ${{metadata.activityType}}` : ''}}</p>
+    <p class="text-sm text-mm-muted mb-8">{{metadata.date}}{{metadata.activityType ? ` · ${{metadata.activityType}}` : ''}}</p>
   )}}
 
   <section class="activity-stats-section mb-8 w-full overflow-hidden">
-    <div class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm px-3 py-3 md:px-4 md:py-4">
+    <div class="rounded-2xl border border-mm-line bg-mm-card shadow-sm px-3 py-3 md:px-4 md:py-4">
       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-4 gap-y-3">
         {{stats.map((stat) => (
           <div class="min-w-0 px-1">
-            <span class="block text-[10px] font-bold text-orange-600 dark:text-orange-400 uppercase tracking-widest mb-0.5">{{stat.label}}</span>
-            <strong class="block text-base md:text-lg font-semibold text-slate-900 dark:text-slate-100 truncate">{{stat.value}}</strong>
+            <span class="block text-[10px] font-bold text-orange-600 uppercase tracking-widest mb-0.5">{{stat.label}}</span>
+            <strong class="block text-base md:text-lg font-semibold text-mm-text truncate">{{stat.value}}</strong>
           </div>
         ))}}
       </div>
@@ -120,28 +120,28 @@ const splitsData = metadata.splits || {{ splits: [], isPace: false }};
 
   {{Object.keys(timeSeries.series || {{}}).length > 0 && (
     <section class="activity-trace-section mb-12 w-full overflow-hidden">
-      <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">Time Trace</h2>
+      <h2 class="text-xl font-bold text-mm-text mb-4">Time Trace</h2>
       <TimeSeriesChart id="activity-trace" timeSeries={{timeSeries}} height={{320}} />
     </section>
   )}}
 
   {{hasProfileCurves && (
     <section class="activity-profiles-section mb-12 w-full overflow-hidden">
-      <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">Best Efforts</h2>
+      <h2 class="text-xl font-bold text-mm-text mb-4">Best Efforts</h2>
       <ProfileChartGroup id="activity-profile" curves={{profileCurves}} height={{320}} />
     </section>
   )}}
 
   {{metricHistograms.order && metricHistograms.order.length > 0 && (
     <section class="activity-distribution-section mb-12 w-full overflow-hidden">
-      <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">Distribution</h2>
+      <h2 class="text-xl font-bold text-mm-text mb-4">Distribution</h2>
       <PaceHistogramChart id="activity-distribution" histograms={{metricHistograms}} height={{260}} />
     </section>
   )}}
 
   {{stopTimeHistogram.totalStopsCount > 0 && (
     <section class="activity-stops-section mb-12 w-full overflow-hidden">
-      <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">Stops</h2>
+      <h2 class="text-xl font-bold text-mm-text mb-4">Stops</h2>
       <StopTimeChart id="activity-stops" histogram={{stopTimeHistogram}} height={{260}} />
     </section>
   )}}
@@ -150,14 +150,14 @@ const splitsData = metadata.splits || {{ splits: [], isPace: false }};
 
   {{splitsData.splits.length > 0 && (
     <section class="activity-splits-section mb-12 w-full overflow-hidden">
-      <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">Splits</h2>
+      <h2 class="text-xl font-bold text-mm-text mb-4">Splits</h2>
       <SplitsTable splits={{splitsData.splits}} isPace={{splitsData.isPace}} />
     </section>
   )}}
 
   {{metadata.stravaLink && (
     <p class="mt-8">
-      <a href={{metadata.stravaLink}} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 bg-white dark:bg-slate-900 hover:bg-gray-50 dark:hover:bg-slate-800 text-orange-600 dark:text-orange-400 font-semibold rounded-lg border-2 border-orange-500 dark:border-orange-700 transition-colors shadow-sm text-sm">
+      <a href={{metadata.stravaLink}} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 bg-mm-card hover:bg-gray-50 dark:hover:bg-slate-800 text-orange-600 font-semibold rounded-lg border-2 border-orange-500 transition-colors shadow-sm text-sm">
         View on Strava
       </a>
     </p>
