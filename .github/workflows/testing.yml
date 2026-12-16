@@ -19,9 +19,13 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Checkout private data
+        uses: actions/checkout@v4
         with:
-          submodules: recursive
-          ssh-key: ${{ secrets.STRAVA_ACTIVITIES_DEPLOY_KEY }}
+          repository: ${{ github.repository_owner }}/temporary-strava-activities
+          token: ${{ secrets.DATA_REPO_TOKEN }}
+          path: temporary-strava-activities
 
       - name: Set up uv
         uses: astral-sh/setup-uv@v6
