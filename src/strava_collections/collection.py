@@ -294,7 +294,9 @@ class StravaCollection:
         if self._verbose:
             print(f"Total elevation gain: {round(self._total_elevation_gain)} m")
             print(f"Total distance: {round(self._total_distance * 1e-3, 1)} km")
-            print(f"Total moving time: {round(self._total_moving_time / 3600, 1)} hours")
+            print(
+                f"Total moving time: {round(self._total_moving_time / 3600, 1)} hours"
+            )
 
     def plot_elevation(
         self,

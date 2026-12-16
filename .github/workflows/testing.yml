@@ -19,19 +19,22 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          submodules: recursive
-          ssh-key: ${{ secrets.STRAVA_ACTIVITIES_DEPLOY_KEY }}
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Checkout private data
+        uses: actions/checkout@v4
         with:
-          python-version: "3.10"
+          repository: ${{ github.repository_owner }}/temporary-strava-activities
+          token: ${{ secrets.DATA_REPO_TOKEN }}
+          path: temporary-strava-activities
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          python-version: "3.12"
 
       - name: Install strava-collections
-        run: |
-          pip install --upgrade pip
-          pip install ".[dev,docs]"
+        run: uv sync --extra dev
 
       - name: Build all collections
         uses: ./.github/actions/build-example-collection
@@ -39,15 +42,15 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22.12.0"
+          node-version: "24"
           cache: "npm"
-          cache-dependency-path: docs/astro/package-lock.json
+          cache-dependency-path: site/astro/package-lock.json
 
       - name: Install Astro dependencies
-        run: cd docs/astro && npm ci
+        run: cd site/astro && npm ci
 
       - name: Build Astro site
         run: |
-          cd docs/astro
-          npm run build:from-generated
+          cd site/astro
+          uv run --project ../.. npm run build:from-generated
           test -f dist/index.html

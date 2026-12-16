@@ -213,7 +213,7 @@ def test_main_accepts_multiple_yaml_inputs(monkeypatch, tmp_path):
     assert calls["generate_astro"][1][0].endswith("collection-japan.astro")
 
 
-def test_main_defaults_to_docs_site_output(monkeypatch, tmp_path, capsys):
+def test_main_defaults_to_site_output(monkeypatch, tmp_path, capsys):
     calls = {"sync_site": []}
 
     class FakeActivity:
@@ -258,7 +258,7 @@ def test_main_defaults_to_docs_site_output(monkeypatch, tmp_path, capsys):
     main()
     stdout = capsys.readouterr().out
 
-    site_root = (tmp_path / "docs").resolve()
+    site_root = (tmp_path / "site").resolve()
     assert (site_root / "astro" / "package.json").exists()
     assert (site_root / "source" / "collection-taiwan.astro").exists()
     assert calls["sync_site"] == [site_root]
@@ -597,6 +597,8 @@ def test_activity_download_reuses_rotated_refresh_token(monkeypatch, tmp_path, c
 
 def test_get_authenticated_client_requires_refresh_token(monkeypatch):
     activity_module._reset_auth_state_for_testing()
+    monkeypatch.setenv("STRAVA_CLIENT_ID", "client-id")
+    monkeypatch.setenv("STRAVA_CLIENT_SECRET", "client-secret")
     monkeypatch.delenv("STRAVA_REFRESH_TOKEN", raising=False)
 
     with pytest.raises(RuntimeError, match="STRAVA_REFRESH_TOKEN"):

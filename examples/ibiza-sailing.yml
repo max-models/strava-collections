@@ -1,5 +1,5 @@
 collection_name: "Ibiza sailing trip"
-output_dir: "docs/source/"
+output_dir: "site/source/"
 places:
   - name: "Ibiza"
     lat: 39.0200

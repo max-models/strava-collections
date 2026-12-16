@@ -51,7 +51,7 @@ def build_maxplotlib_elevation_plot(
     )
 
     if backend == "plotly":
-        fig = canvas.plot(backend="plotly")
+        fig = canvas.render(backend="plotly")
         fig.update_layout(
             height=height,
             hovermode="x unified",
@@ -69,7 +69,7 @@ def build_maxplotlib_elevation_plot(
         return fig
 
     if backend == "tikzfigure":
-        return canvas.plot(backend="tikzfigure")
+        return canvas.render(backend="tikzfigure")
 
     raise ValueError(f"Unsupported maxplotlib backend: {backend}")
 

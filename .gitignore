@@ -71,9 +71,10 @@ instance/
 
 # Sphinx documentation
 docs/_build/
-docs/source/tutorials/
-docs/astro/public/_static/
-/docs/
+site/source/tutorials/
+site/astro/public/_static/
+/site/
+/docs/dist/
 
 # PyBuilder
 .pybuilder/

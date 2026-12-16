@@ -1,5 +1,5 @@
 collection_name: "Japan"
-output_dir: "docs/source/"
+output_dir: "site/source/"
 activity_ids:
   - "2663962144" # Day 1: Hiyoshi to Yugawara 🚴🏯🇯🇵
   - "2666207046" # Day 2: Yugawara - Shizuoka 🚴🏯🇯🇵

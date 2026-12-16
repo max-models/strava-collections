@@ -15,7 +15,7 @@ description:
     - Pristina
     - Skopje
     "
-output_dir: "docs/source/"
+output_dir: "site/source/"
 activity_ids:
   # - "7609035405" # Oslo to Strömstad 🚴🇪🇺🇳🇴🇸🇪
   - "18997389038F" # NC26

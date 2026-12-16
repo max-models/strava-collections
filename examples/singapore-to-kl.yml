@@ -1,5 +1,5 @@
 collection_name: "Singapore to Kuala Lumpur"
-output_dir: "docs/source/"
+output_dir: "site/source/"
 activity_ids:
   - "836894407" # Day 1 - Singapore - Batu Pahat 🚴🏯🇸🇬🇲🇾
   - "838026669" # Day 2 - Batu Pahat - Seremban 🚴🏯🇲🇾

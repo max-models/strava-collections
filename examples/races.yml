@@ -1,5 +1,5 @@
 collection_name: "Races"
-output_dir: "docs/source/"
+output_dir: "site/source/"
 activity_ids:
   - "14945489493"
   - "13955111776"

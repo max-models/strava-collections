@@ -29,10 +29,10 @@ const tocHeadings = headings.filter((heading) => heading.level >= 2);
 ---
 
 <Layout title={title} wide={true} includePlotly={true}>
-  <nav class="mb-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-500 dark:text-slate-400">
+  <nav class="mb-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-mm-muted">
     <a href={base} class="hover:text-strava transition-colors">Collections</a>
     <span>/</span>
-    <span class="text-slate-800 dark:text-slate-200 font-medium">{title}</span>
+    <span class="text-mm-text font-medium">{title}</span>
   </nav>
 
   <div class="collection-shell">
