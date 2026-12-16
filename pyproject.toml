@@ -23,7 +23,7 @@ classifiers = [
 dependencies = [
   "stravalib",
   "numpy",
-  "maxplotlibx <= 0.1.4",
+  "maxplotlibx",
   "plotly",
   "kaleido",
   "pandas",
@@ -36,28 +36,12 @@ dependencies = [
 
 optional-dependencies.dev = [
   "black[jupyter]",
-  "isort",
-  "ruff",
-  "strava-collections[test,docs]",
-]
-# https://medium.com/@pratikdomadiya123/build-project-documentation-quickly-with-the-sphinx-python-2a9732b66594
-optional-dependencies.docs = [
   "ipykernel",
-  "myst-parser",
-  "nbconvert",
-  "nbsphinx",
-  "jupyterlab",
-  "jupyterlab-fasta",
-  "jupyterlab-geojson",
-  "jupyterlab-katex",
-  "jupyterlab-mathjax2",
-  "jupyterlab-vega3",
+  "isort",
   "pre-commit",
   "pyproject-fmt",
-  "sphinx",
-  "sphinx-book-theme",
-  "sphinx-rtd-theme",
-  "sphinx_bootstrap_theme",
+  "ruff",
+  "strava-collections[test]",
 ]
 optional-dependencies.test = [ "coverage", "pytest" ]
 urls."Source" = "https://github.com/max-models/strava-collections"

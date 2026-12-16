@@ -39,15 +39,14 @@ jobs:
           token: ${{ secrets.DATA_REPO_TOKEN }}
           path: temporary-strava-activities
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
         with:
-          python-version: "3.10"
+          enable-cache: true
+          python-version: "3.12"
 
-      - name: Install Python dependencies
-        run: |
-          pip install --upgrade pip
-          pip install ".[dev,docs]"
+      - name: Install strava-collections
+        run: uv sync --extra dev
 
       - name: Build all collections
         uses: ./.github/actions/build-all-collections

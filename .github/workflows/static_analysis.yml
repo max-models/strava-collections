@@ -34,11 +34,13 @@ jobs:
       - name: Checkout the code
         uses: actions/checkout@v4
 
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
       - name: Code formatting with black
         run: |
-          pip install black "black[jupyter]"
-          black --check src/
-          black --check tutorials/
+          uvx --with "black[jupyter]" black --check src/ tutorials/
 
   isort:
     runs-on: ubuntu-latest
@@ -46,11 +48,13 @@ jobs:
       - name: Checkout the code
         uses: actions/checkout@v4
 
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
       - name: Code formatting with isort
         run: |
-          pip install isort
-          isort --check src/
-          isort --check tutorials/
+          uvx isort --check src/ tutorials/
 
   mypy:
     runs-on: ubuntu-latest
@@ -59,10 +63,13 @@ jobs:
       - name: Checkout the code
         uses: actions/checkout@v4
 
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
       - name: Type checking with mypy
         run: |
-          pip install mypy
-          mypy src/ || true
+          uvx mypy src/ || true
 
   prospector:
     runs-on: ubuntu-latest
@@ -71,10 +78,13 @@ jobs:
       - name: Checkout the code
         uses: actions/checkout@v4
 
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
       - name: Code analysis with prospector
         run: |
-          pip install prospector
-          prospector src/ || true
+          uvx prospector src/ || true
 
   ruff:
     runs-on: ubuntu-latest
@@ -83,10 +93,13 @@ jobs:
       - name: Checkout the code
         uses: actions/checkout@v4
 
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
       - name: Linting with ruff
         run: |
-          pip install ruff
-          ruff check src/ || true
+          uvx ruff check src/ || true
 
   pylint:
     runs-on: ubuntu-latest
@@ -95,7 +108,10 @@ jobs:
       - name: Checkout the code
         uses: actions/checkout@v4
 
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
       - name: Linting with pylint
         run: |
-          pip install pylint
-          pylint src/ || true
+          uvx pylint src/ || true

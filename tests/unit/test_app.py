@@ -597,6 +597,8 @@ def test_activity_download_reuses_rotated_refresh_token(monkeypatch, tmp_path, c
 
 def test_get_authenticated_client_requires_refresh_token(monkeypatch):
     activity_module._reset_auth_state_for_testing()
+    monkeypatch.setenv("STRAVA_CLIENT_ID", "client-id")
+    monkeypatch.setenv("STRAVA_CLIENT_SECRET", "client-secret")
     monkeypatch.delenv("STRAVA_REFRESH_TOKEN", raising=False)
 
     with pytest.raises(RuntimeError, match="STRAVA_REFRESH_TOKEN"):

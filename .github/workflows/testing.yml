@@ -23,15 +23,14 @@ jobs:
           submodules: recursive
           ssh-key: ${{ secrets.STRAVA_ACTIVITIES_DEPLOY_KEY }}
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
         with:
-          python-version: "3.10"
+          enable-cache: true
+          python-version: "3.12"
 
       - name: Install strava-collections
-        run: |
-          pip install --upgrade pip
-          pip install ".[dev,docs]"
+        run: uv sync --extra dev
 
       - name: Build all collections
         uses: ./.github/actions/build-example-collection
