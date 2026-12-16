@@ -12,7 +12,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@max-models/maxpages": "github:max-models/maxpages#da5eda3",
+    "@max-models/maxpages": "github:max-models/maxpages#v0",
     "astro": "^7.3.8",
     "autoprefixer": "^10.4.20",
     "glightbox": "^3.3.1",
