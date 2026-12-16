@@ -115,7 +115,9 @@ def sync_activities(paths: SitePaths) -> None:
         synced_filenames.add(target_filename)
         source_text = astro_file.read_text(encoding="utf-8")
         target_file.write_text(source_text, encoding="utf-8")
-        manifest.append({"slug": route_slug, "metadata": metadata_from_astro(source_text)})
+        manifest.append(
+            {"slug": route_slug, "metadata": metadata_from_astro(source_text)}
+        )
         print(f"Synced activity page: {display_path(target_file, paths.site_root)}")
 
     # Clean up obsolete pages

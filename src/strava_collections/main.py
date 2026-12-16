@@ -60,7 +60,9 @@ def parse_single_strava_id(activity_id: str | int) -> tuple[int, bool]:
     try:
         parsed = int(normalized)
     except ValueError as exc:
-        raise InputValidationError(f"Invalid Strava activity ID: {activity_id!r}") from exc
+        raise InputValidationError(
+            f"Invalid Strava activity ID: {activity_id!r}"
+        ) from exc
     if parsed <= 0:
         raise InputValidationError(f"Strava activity ID must be positive: {parsed}")
     return (parsed, flip)
