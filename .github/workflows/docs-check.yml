@@ -1,6 +1,6 @@
 name: Docs check
 
-# Builds the Starlight docs in docs/ on every pull request; docs.yml deploys them with the app.
+# Builds the Starlight docs in docs/ on every pull request; docs.yml deploys them below the app, at /docs/.
 
 on:
   pull_request:

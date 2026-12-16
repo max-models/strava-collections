@@ -12,5 +12,5 @@ npm install
 npm run dev
 ```
 
-The site is at `http://localhost:4321/strava-collections/`. `npm run build` builds it; CI does
+The site is at `http://localhost:4321/strava-collections/docs/`. `npm run build` builds it; CI does
 the same on every pull request.

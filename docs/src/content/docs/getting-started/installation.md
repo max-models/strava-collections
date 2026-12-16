@@ -14,6 +14,6 @@ uv pip install git+https://github.com/max-models/strava-collections
 To work on the code, clone the repository and run `uv sync --extra dev`; then `uv run pytest`
 runs the tests.
 
-Building the site also needs Node.js 22.12 or newer; see [the site](/strava-collections/guides/site/).
+Building the site also needs Node.js 22.12 or newer; see [the site](/strava-collections/docs/guides/site/).
 
-Next: [get the Strava tokens](/strava-collections/getting-started/tokens/).
+Next: [get the Strava tokens](/strava-collections/docs/getting-started/tokens/).
