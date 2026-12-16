@@ -118,11 +118,11 @@ npm run preview
 ```
 
 The built site is written to `site/astro/dist/`.
-The default Astro base path is `/strava-collections/` for GitHub Pages. To test
+The default Astro base path is `/strava-collections/app/` for GitHub Pages (the docs are at `/strava-collections/`). To test
 generated content at the local server root instead, run the sync step with:
 
 ```
-ASTRO_BASE_PATH=/ npm run sync:generated
+ASTRO_BASE_PATH=/ npm run build:from-generated
 ```
 
 For CI, the cached Strava activities are loaded from the

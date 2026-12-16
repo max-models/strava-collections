@@ -9,6 +9,7 @@ export default defineDocs({
 	description: 'Collections of Strava runs and rides on maps, charts and a comparison page.',
 	nav: [
 		{ label: 'Getting started', link: '/getting-started/installation/', description: 'Install the package and get the Strava tokens.' },
+		{ label: 'App', link: '/app/', description: 'The collections, built from your Strava activities.' },
 		{ label: 'Guides', link: '/guides/collections/', description: 'The collection files, the command line and the site.' },
 		{ label: 'Development', link: '/development/site/', description: 'Build and preview the site.' },
 	],

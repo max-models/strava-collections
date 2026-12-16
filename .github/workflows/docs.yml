@@ -1,4 +1,4 @@
-name: Deploy docs to GitHub Pages
+name: Deploy docs and app to GitHub Pages
 
 on:
   push:
@@ -57,13 +57,20 @@ jobs:
         with:
           node-version: "22.12.0"
           cache: "npm"
-          cache-dependency-path: docs/astro/package-lock.json
+          cache-dependency-path: |
+            site/astro/package-lock.json
+            docs/package-lock.json
 
-      - name: Install Astro dependencies
-        run: cd docs/astro && npm ci
+      - name: Build the collections app (below /strava-collections/app/)
+        run: cd site/astro && npm ci && npm run build:from-generated
 
-      - name: Build Astro site
-        run: cd docs/astro && npm run build:from-generated
+      - name: Build the docs (at /strava-collections/)
+        run: cd docs && npm ci && npm run build
+
+      - name: Put the app below the docs
+        run: |
+          mkdir -p docs/dist/app
+          cp -r site/astro/dist/. docs/dist/app/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -71,7 +78,7 @@ jobs:
       - name: Upload built site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: docs/astro/dist/
+          path: docs/dist/
 
       - name: Deploy to GitHub Pages
         id: deployment

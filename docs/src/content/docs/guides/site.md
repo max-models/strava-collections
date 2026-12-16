@@ -35,5 +35,5 @@ npm run build:from-generated
 npm run preview
 ```
 
-The result is in `site/astro/dist/`. The base path is `/strava-collections/` for GitHub Pages;
-to test at the server root, run `ASTRO_BASE_PATH=/ npm run sync:generated` first.
+The result is in `site/astro/dist/`. The base path is `/strava-collections/app/` for GitHub Pages, below the docs;
+to test at the server root, build with `ASTRO_BASE_PATH=/ npm run build:from-generated`.

@@ -1,7 +1,6 @@
 name: Docs check
 
-# Builds the Starlight docs in docs/ on every pull request. Not deployed yet: GitHub Pages
-# serves the collections site (docs.yml); where the docs go next to it is still to decide.
+# Builds the Starlight docs in docs/ on every pull request; docs.yml deploys them with the app.
 
 on:
   pull_request:
