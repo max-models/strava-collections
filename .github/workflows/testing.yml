@@ -52,5 +52,5 @@ jobs:
       - name: Build Astro site
         run: |
           cd site/astro
-          npm run build:from-generated
+          uv run --project ../.. npm run build:from-generated
           test -f dist/index.html

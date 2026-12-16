@@ -61,7 +61,7 @@ jobs:
             docs/package-lock.json
 
       - name: Build the collections app (at /strava-collections/)
-        run: cd site/astro && npm ci && npm run build:from-generated
+        run: cd site/astro && npm ci && uv run --project ../.. npm run build:from-generated
 
       - name: Build the docs (at /strava-collections/docs/)
         run: cd docs && npm ci && npm run build
